@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>TubeDrop — UI preview</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="preview.js"></script>
+</head>
+<body>
+  <main class="presentation">
+    <div class="presentation-label"><span>TubeDrop</span><span>Interactive design preview</span></div>
+    <div class="window">
+      <header class="titlebar">
+        <div class="wordmark"><span class="app-icon icon-download" aria-hidden="true"></span>TubeDrop</div>
+        <div class="window-controls" aria-hidden="true"><i></i><i></i><i></i></div>
+      </header>
+      <div class="workspace">
+        <aside class="sidebar">
+          <nav aria-label="Preview screens">
+            <button type="button" data-screen="link" aria-current="step"><span class="step">1</span><span>Video link</span></button>
+            <button type="button" data-screen="options"><span class="step">2</span><span>Download options</span></button>
+            <button type="button" data-screen="saved"><span class="step">3</span><span>Saved file</span></button>
+          </nav>
+          <div class="sidebar-footer">
+            <span class="icon-folder" aria-hidden="true"></span>
+            <div><span>Download folder</span><strong id="sidebar-path"></strong></div>
+          </div>
+        </aside>
+
+        <div class="main-panel">
+          <section id="link" class="screen">
+            <header class="section-heading">
+              <h1 tabindex="-1">Download a video</h1>
+              <p>Paste a YouTube link to see available video and audio formats.</p>
+            </header>
+            <form id="link-form" novalidate>
+              <label for="video-url">YouTube link</label>
+              <div class="input-row">
+                <input id="video-url" type="url" placeholder="https://www.youtube.com/watch?v=…" autocomplete="off" spellcheck="false" aria-describedby="link-error">
+                <button type="submit" class="button primary">Analyze link <span aria-hidden="true">→</span></button>
+              </div>
+              <p id="link-error" class="error" role="alert" hidden></p>
+            </form>
+            <div class="sample">
+              <div class="sample-image"><img src="sample-thumbnail.jpg" alt="" width="160" height="90"><span>10:35</span></div>
+              <div class="sample-text"><span>Sample video</span><strong>Big Buck Bunny</strong><span>Blender Foundation</span></div>
+              <button id="use-sample" class="button secondary" type="button">Try sample <span aria-hidden="true">↗</span></button>
+            </div>
+          </section>
+
+          <section id="options" class="screen" hidden>
+            <header class="section-heading">
+              <h1 tabindex="-1">Download options</h1>
+              <p>Choose a format, quality, and folder.</p>
+            </header>
+            <div class="media">
+              <div class="sample-image"><img src="sample-thumbnail.jpg" alt="" width="144" height="81"><span>10:35</span></div>
+              <div class="media-text"><strong>Big Buck Bunny</strong><span>Blender Foundation</span></div>
+              <button class="button quiet" type="button" data-screen="link">Change link</button>
+            </div>
+            <form id="download-form" novalidate>
+              <div class="form-options">
+                <fieldset>
+                  <legend>Save as</legend>
+                  <div class="segment">
+                    <label><input type="radio" name="mode" value="video" checked><span>Video</span></label>
+                    <label><input type="radio" name="mode" value="audio"><span>Audio</span></label>
+                  </div>
+                </fieldset>
+                <div class="field"><label for="format">Format</label><select id="format"></select></div>
+                <div class="field"><label for="quality" id="quality-label">Resolution</label><select id="quality"></select></div>
+              </div>
+              <label for="destination">Save to</label>
+              <div class="input-row folder-row">
+                <div class="input-icon"><span class="icon-folder" aria-hidden="true"></span><input id="destination" spellcheck="false" aria-describedby="folder-error"></div>
+                <button class="button secondary" id="browse" type="button">Browse…</button>
+              </div>
+              <p id="folder-error" class="error" role="alert" hidden></p>
+              <div class="action-row">
+                <div><span class="subtle" id="estimate-label">Estimated download</span><strong id="estimate"></strong></div>
+                <button class="button primary" type="submit"><span class="icon-download" aria-hidden="true"></span><span id="download-text">Download MP4</span></button>
+              </div>
+            </form>
+          </section>
+
+          <section id="saved" class="screen" hidden>
+            <header class="section-heading">
+              <span id="result-icon" class="result-icon" aria-hidden="true">✓</span>
+              <h1 id="result-title" tabindex="-1">Download complete</h1>
+              <p id="result-description" role="status">Your file is ready to open.</p>
+            </header>
+            <div class="file-card">
+              <span class="extension" id="file-extension"></span>
+              <div class="file-text"><strong id="file-name"></strong><span id="file-info"></span></div>
+              <span id="file-status" class="file-status">Saved</span>
+            </div>
+            <div id="result-location"><span class="icon-folder" aria-hidden="true"></span><span id="saved-path"></span></div>
+            <div id="progress-view" hidden>
+              <div class="progress-meta"><label for="download-progress">Download progress</label><span id="progress-number">0%</span></div>
+              <progress id="download-progress" max="100" value="0"></progress>
+            </div>
+            <div class="action-row result-actions">
+              <button class="button quiet" id="another" data-screen="link" type="button">Download another</button>
+              <div id="open-actions">
+                <button class="button secondary" id="open-file" type="button">Open file</button>
+                <button class="button primary" id="open-folder" type="button"><span class="icon-folder" aria-hidden="true"></span>Open folder</button>
+              </div>
+              <button class="button secondary" id="cancel" type="button" hidden>Cancel download</button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+    <footer class="presentation-note">Use the sidebar to preview each screen, or try a sample download.</footer>
+  </main>
+
+  <dialog id="folder-dialog" aria-labelledby="folder-dialog-title">
+    <form method="dialog">
+      <h2 id="folder-dialog-title">Choose a download folder</h2>
+      <label for="folder-choice">Folder path</label>
+      <input id="folder-choice" spellcheck="false" autofocus>
+      <div class="folder-presets" aria-label="Example locations">
+        <button class="button secondary" type="button" data-folder="D:\Downloads\Video">D: Drive</button>
+        <button class="button secondary" type="button" data-folder="E:\Media">E: External drive</button>
+      </div>
+      <div class="dialog-actions">
+        <button class="button secondary" type="submit" value="cancel">Cancel</button>
+        <button class="button primary" type="submit" value="select">Select folder</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="file-dialog" aria-labelledby="file-dialog-title">
+    <form method="dialog">
+      <h2 id="file-dialog-title"></h2>
+      <p class="subtle">This preview simulates a local download.</p>
+      <p id="file-dialog-path" class="path-display"></p>
+      <div class="dialog-actions"><button class="button primary" type="submit">Done</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

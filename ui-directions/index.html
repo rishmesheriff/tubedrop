@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TubeDrop — Three design concepts</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="directions.js"></script>
+</head>
+<body data-design="midnight">
+  <main class="portfolio">
+    <header class="portfolio-header">
+      <p>TubeDrop <span>/</span> Design concepts</p>
+      <nav aria-label="Design concepts">
+        <button type="button" data-design="midnight" aria-pressed="true">Midnight</button>
+        <button type="button" data-design="studio" aria-pressed="false">Studio</button>
+        <button type="button" data-design="relay" aria-pressed="false">Relay</button>
+      </nav>
+    </header>
+
+    <div class="bezel">
+      <div class="app">
+        <header class="titlebar">
+          <div class="brand"><span class="brand-mark" aria-hidden="true">↓</span>TubeDrop</div>
+          <div class="chrome" aria-hidden="true"><i></i><i></i><i></i></div>
+        </header>
+
+        <section class="work">
+          <header class="headline">
+            <h1>Download a video</h1>
+            <p>Save the video or audio to a folder on your PC.</p>
+          </header>
+
+          <form class="source" id="source-form" novalidate>
+            <label for="source-url">YouTube link</label>
+            <div class="source-row">
+              <div class="with-icon"><span class="link-icon" aria-hidden="true"></span><input type="url" id="source-url" value="https://youtu.be/AbCdEfGhIjK" spellcheck="false" aria-describedby="source-error"></div>
+              <button type="submit" class="secondary">Analyze</button>
+            </div>
+            <p class="error" id="source-error" role="alert" hidden></p>
+          </form>
+
+          <figure class="media">
+            <div class="media-image">
+              <img src="assets/dolomites.jpg" alt="" width="1350" height="900">
+              <span class="duration">08:42</span>
+            </div>
+            <figcaption>
+              <div class="media-title"><strong>Dolomites at Dusk</strong><span>Sample video</span></div>
+              <div class="media-specs"><span>Source resolution</span><strong>2160p</strong></div>
+            </figcaption>
+            <div class="output-ticket"><span>Output</span><strong id="ticket-format">MP4</strong><div><span id="ticket-quality">1080p</span><span id="ticket-size">~142 MB</span></div></div>
+          </figure>
+
+          <div class="settings">
+            <fieldset>
+              <legend>Save as</legend>
+              <div class="segments">
+                <label><input type="radio" name="mode" value="video" checked><span><i class="video-icon" aria-hidden="true"></i>Video</span></label>
+                <label><input type="radio" name="mode" value="audio"><span><i class="audio-icon" aria-hidden="true"></i>Audio</span></label>
+              </div>
+            </fieldset>
+            <div class="selects">
+              <div><label for="format">Format</label><select id="format"></select></div>
+              <div><label for="quality" id="quality-label">Resolution</label><select id="quality"></select></div>
+            </div>
+          </div>
+
+          <div class="destination">
+            <label for="save-path">Save to</label>
+            <div class="path-row">
+              <div class="with-icon"><span class="folder-icon" aria-hidden="true"></span><input id="save-path" value="D:\Media\Downloads" aria-describedby="path-error" spellcheck="false"></div>
+              <button id="browse" class="secondary" type="button">Browse</button>
+            </div>
+            <p class="error" id="path-error" role="alert" hidden></p>
+          </div>
+
+          <div class="actions">
+            <div class="estimate"><span>Estimated size</span><strong id="size">142 MB</strong></div>
+            <button class="primary" id="download" type="button"><span id="download-text">Download MP4</span><span class="button-icon" aria-hidden="true">↓</span></button>
+          </div>
+        </section>
+      </div>
+    </div>
+    <footer class="portfolio-footer">
+      <span>Interactive mockups. Downloads are simulated.</span>
+      <a href="https://unsplash.com/photos/mountain-reflected-in-lake-at-golden-hour-yQjGSDzT3aU">Photo by Maciej Marko</a>
+    </footer>
+  </main>
+
+  <dialog id="folder-dialog" aria-labelledby="folder-title">
+    <form method="dialog">
+      <h2 id="folder-title">Choose a folder</h2>
+      <label for="folder-input">Folder path</label>
+      <input id="folder-input" spellcheck="false" autofocus>
+      <div class="dialog-actions">
+        <button type="submit" class="secondary" value="cancel">Cancel</button>
+        <button type="submit" class="primary slim" value="choose">Select folder</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="download-dialog" aria-labelledby="dialog-title">
+    <form method="dialog">
+      <h2 id="dialog-title">Download complete</h2>
+      <p id="dialog-file"></p>
+      <p id="dialog-path"></p>
+      <div class="dialog-actions"><button class="primary slim" type="submit" autofocus>Done</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
