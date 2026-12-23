@@ -4,10 +4,13 @@ import json
 import math
 import os
 import re
+import shutil
 import subprocess
 import sys
 import threading
 from collections import deque
+from contextlib import contextmanager
+from dataclasses import dataclass
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.parse import parse_qs, urlsplit
@@ -18,6 +21,7 @@ AUDIO_FORMATS = ("MP3", "M4A", "WAV", "FLAC", "Opus")
 MP3_RATES = (128, 192, 256, 320)
 VIDEO_ID = re.compile(r"[A-Za-z0-9_-]{11}")
 YOUTUBE_HOSTS = {"youtube.com", "www.youtube.com", "m.youtube.com", "music.youtube.com"}
+BROWSERS = ("firefox", "chrome", "edge", "brave", "opera", "vivaldi")
 RESOURCES = Path(getattr(sys, "_MEIPASS", Path(__file__).parent))
 TOOLS = RESOURCES / "tools" if getattr(sys, "frozen", False) else RESOURCES / ".build" / "tools"
 
@@ -28,6 +32,55 @@ class DownloadError(Exception):
 
 class Cancelled(Exception):
     pass
+
+
+@dataclass(frozen=True)
+class YouTubeSession:
+    browser: str | None = None
+    cookie_file: Path | None = None
+
+    def __post_init__(self):
+        if self.browser is not None and (self.browser not in BROWSERS or self.cookie_file is not None):
+            raise ValueError("Choose one supported browser or a cookies file.")
+
+    @property
+    def label(self):
+        if self.browser:
+            return self.browser.capitalize()
+        if self.cookie_file:
+            return "Cookies file"
+        return "Public access"
+
+
+def authentication_error(message):
+    detail = message.casefold().replace("’", "'")
+    if any(term in detail for term in ("sign in to confirm", "sign in to", "login required",
+                                        "log in to", "authentication required", "confirm your age")):
+        return "YouTube requires sign-in"
+    if any(term in detail for term in ("could not copy", "cookie database", "failed to decrypt", "dpapi",
+                                        "cookies file", "netscape format", "cookies.txt")):
+        return "Session unavailable"
+    return None
+
+
+@contextmanager
+def session_options(session):
+    if session is None:
+        yield []
+    elif session.browser:
+        yield ["--cookies-from-browser", session.browser]
+    elif session.cookie_file:
+        # yt-dlp writes cookie changes back to its input. Keep the selected
+        # file intact and remove our temporary copy after each operation.
+        with TemporaryDirectory(prefix="TubeDrop-session-") as temporary:
+            copy = Path(temporary) / "cookies.txt"
+            try:
+                shutil.copyfile(session.cookie_file, copy)
+            except OSError as error:
+                raise DownloadError("Could not read the selected cookies file. Choose it again.") from error
+            yield ["--cookies", copy]
+    else:
+        yield []
 
 
 def youtube_url(value):
@@ -129,8 +182,9 @@ def yt_dlp_options():
     ]
 
 
-def inspect(operation, url):
-    output = operation.run([*yt_dlp_options(), "--dump-single-json", "--skip-download", "--", url])
+def inspect(operation, url, session=None):
+    with session_options(session) as authentication:
+        output = operation.run([*yt_dlp_options(), *authentication, "--dump-single-json", "--skip-download", "--", url])
     for line in reversed(output):
         if line.startswith("{"):
             info = json.loads(line)
@@ -321,7 +375,7 @@ def probe_streams(operation, media_file):
     ]
 
 
-def download(operation, url, info, folder, container, size, rate, progress, time_range=None):
+def download(operation, url, info, folder, container, size, rate, progress, time_range=None, session=None):
     if not folder.is_dir():
         raise DownloadError("Choose an existing destination folder.")
     if container not in {item.lower() for item in (*VIDEO_FORMATS, *AUDIO_FORMATS)}:
@@ -362,15 +416,16 @@ def download(operation, url, info, folder, container, size, rate, progress, time
 
         if time_range is not None:
             progress("Downloading clip", f"{format_timestamp(start)} – {format_timestamp(end)}", None)
-        operation.run([
-            *yt_dlp_options(), "--newline", "--progress", "--progress-delta", "0.25",
-            "--progress-template",
-            "download:TUBEDROP-DOWNLOAD:%(progress._percent_str)s|%(progress._speed_str)s|%(progress._eta_str)s",
-            "--print", "after_move:TUBEDROP-FILE:%(filepath)j", "--no-simulate",
-            "--no-mtime", "--merge-output-format", "mkv", "--format", format_ids,
-            *section_options,
-            "--output", workspace / "source.%(ext)s", "--", url,
-        ], download_line)
+        with session_options(session) as authentication:
+            operation.run([
+                *yt_dlp_options(), *authentication, "--newline", "--progress", "--progress-delta", "0.25",
+                "--progress-template",
+                "download:TUBEDROP-DOWNLOAD:%(progress._percent_str)s|%(progress._speed_str)s|%(progress._eta_str)s",
+                "--print", "after_move:TUBEDROP-FILE:%(filepath)j", "--no-simulate",
+                "--no-mtime", "--merge-output-format", "mkv", "--format", format_ids,
+                *section_options,
+                "--output", workspace / "source.%(ext)s", "--", url,
+            ], download_line)
         if media_file is None or media_file.parent != workspace or not media_file.is_file():
             raise DownloadError("The download engine did not return a media file.")
 

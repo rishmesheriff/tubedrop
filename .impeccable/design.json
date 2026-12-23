@@ -1,0 +1,407 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-23T08:11:52.035306+00:00",
+  "title": "Design System: TubeDrop Studio Slate",
+  "extensions": {
+    "colorMeta": {
+      "background": {
+        "role": "neutral",
+        "displayName": "Graphite background",
+        "canonical": "#10181c",
+        "tonalRamp": [
+          "oklch(15% 0.0036 230.0)",
+          "oklch(26% 0.0079 230.0)",
+          "oklch(37% 0.0122 230.0)",
+          "oklch(49% 0.0143 230.0)",
+          "oklch(61% 0.0143 230.0)",
+          "oklch(73% 0.0122 230.0)",
+          "oklch(84% 0.0079 230.0)",
+          "oklch(95% 0.0026 230.0)"
+        ]
+      },
+      "caption": {
+        "role": "neutral",
+        "displayName": "Caption slate",
+        "canonical": "#202f34",
+        "tonalRamp": [
+          "oklch(15% 0.0055 220.5)",
+          "oklch(26% 0.0121 220.5)",
+          "oklch(37% 0.0187 220.5)",
+          "oklch(49% 0.0220 220.5)",
+          "oklch(61% 0.0220 220.5)",
+          "oklch(73% 0.0187 220.5)",
+          "oklch(84% 0.0121 220.5)",
+          "oklch(95% 0.0040 220.5)"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Panel slate",
+        "canonical": "#19262b",
+        "tonalRamp": [
+          "oklch(15% 0.0050 223.7)",
+          "oklch(26% 0.0111 223.7)",
+          "oklch(37% 0.0172 223.7)",
+          "oklch(49% 0.0202 223.7)",
+          "oklch(61% 0.0202 223.7)",
+          "oklch(73% 0.0172 223.7)",
+          "oklch(84% 0.0111 223.7)",
+          "oklch(95% 0.0036 223.7)"
+        ]
+      },
+      "bezel": {
+        "role": "neutral",
+        "displayName": "Bezel",
+        "canonical": "#33484e",
+        "tonalRamp": [
+          "oklch(15% 0.0070 217.3)",
+          "oklch(26% 0.0154 217.3)",
+          "oklch(37% 0.0239 217.3)",
+          "oklch(49% 0.0281 217.3)",
+          "oklch(61% 0.0281 217.3)",
+          "oklch(73% 0.0239 217.3)",
+          "oklch(84% 0.0154 217.3)",
+          "oklch(95% 0.0051 217.3)"
+        ]
+      },
+      "field": {
+        "role": "neutral",
+        "displayName": "Recessed field",
+        "canonical": "#142126",
+        "tonalRamp": [
+          "oklch(15% 0.0051 223.9)",
+          "oklch(26% 0.0112 223.9)",
+          "oklch(37% 0.0174 223.9)",
+          "oklch(49% 0.0204 223.9)",
+          "oklch(61% 0.0204 223.9)",
+          "oklch(73% 0.0174 223.9)",
+          "oklch(84% 0.0112 223.9)",
+          "oklch(95% 0.0037 223.9)"
+        ]
+      },
+      "preview": {
+        "role": "neutral",
+        "displayName": "Preview well",
+        "canonical": "#111c20",
+        "tonalRamp": [
+          "oklch(15% 0.0044 222.5)",
+          "oklch(26% 0.0097 222.5)",
+          "oklch(37% 0.0149 222.5)",
+          "oklch(49% 0.0176 222.5)",
+          "oklch(61% 0.0176 222.5)",
+          "oklch(73% 0.0149 222.5)",
+          "oklch(84% 0.0097 222.5)",
+          "oklch(95% 0.0032 222.5)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Porcelain ink",
+        "canonical": "#edf5f4",
+        "tonalRamp": [
+          "oklch(15% 0.0021 188.1)",
+          "oklch(26% 0.0047 188.1)",
+          "oklch(37% 0.0073 188.1)",
+          "oklch(49% 0.0086 188.1)",
+          "oklch(61% 0.0086 188.1)",
+          "oklch(73% 0.0073 188.1)",
+          "oklch(84% 0.0047 188.1)",
+          "oklch(95% 0.0015 188.1)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted slate text",
+        "canonical": "#a9c0c1",
+        "tonalRamp": [
+          "oklch(15% 0.0063 199.9)",
+          "oklch(26% 0.0138 199.9)",
+          "oklch(37% 0.0214 199.9)",
+          "oklch(49% 0.0251 199.9)",
+          "oklch(61% 0.0251 199.9)",
+          "oklch(73% 0.0214 199.9)",
+          "oklch(84% 0.0138 199.9)",
+          "oklch(95% 0.0045 199.9)"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Control border",
+        "canonical": "#69878a",
+        "tonalRamp": [
+          "oklch(15% 0.0086 203.9)",
+          "oklch(26% 0.0189 203.9)",
+          "oklch(37% 0.0292 203.9)",
+          "oklch(49% 0.0343 203.9)",
+          "oklch(61% 0.0343 203.9)",
+          "oklch(73% 0.0292 203.9)",
+          "oklch(84% 0.0189 203.9)",
+          "oklch(95% 0.0062 203.9)"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Studio aqua",
+        "canonical": "#58d9c4",
+        "tonalRamp": [
+          "oklch(15% 0.0294 180.7)",
+          "oklch(26% 0.0647 180.7)",
+          "oklch(37% 0.1000 180.7)",
+          "oklch(49% 0.1176 180.7)",
+          "oklch(61% 0.1176 180.7)",
+          "oklch(73% 0.1000 180.7)",
+          "oklch(84% 0.0647 180.7)",
+          "oklch(95% 0.0212 180.7)"
+        ]
+      },
+      "accent-ink": {
+        "role": "primary",
+        "displayName": "Deep aqua ink",
+        "canonical": "#102f2a",
+        "tonalRamp": [
+          "oklch(15% 0.0095 181.3)",
+          "oklch(26% 0.0209 181.3)",
+          "oklch(37% 0.0323 181.3)",
+          "oklch(49% 0.0379 181.3)",
+          "oklch(61% 0.0379 181.3)",
+          "oklch(73% 0.0323 181.3)",
+          "oklch(84% 0.0209 181.3)",
+          "oklch(95% 0.0068 181.3)"
+        ]
+      },
+      "focus": {
+        "role": "primary",
+        "displayName": "Pale aqua focus",
+        "canonical": "#9af0e0",
+        "tonalRamp": [
+          "oklch(15% 0.0216 181.2)",
+          "oklch(26% 0.0476 181.2)",
+          "oklch(37% 0.0735 181.2)",
+          "oklch(49% 0.0865 181.2)",
+          "oklch(61% 0.0865 181.2)",
+          "oklch(73% 0.0735 181.2)",
+          "oklch(84% 0.0476 181.2)",
+          "oklch(95% 0.0156 181.2)"
+        ]
+      },
+      "selected": {
+        "role": "primary",
+        "displayName": "Selected slate",
+        "canonical": "#244e4a",
+        "tonalRamp": [
+          "oklch(15% 0.0119 187.3)",
+          "oklch(26% 0.0262 187.3)",
+          "oklch(37% 0.0404 187.3)",
+          "oklch(49% 0.0476 187.3)",
+          "oklch(61% 0.0476 187.3)",
+          "oklch(73% 0.0404 187.3)",
+          "oklch(84% 0.0262 187.3)",
+          "oklch(95% 0.0086 187.3)"
+        ]
+      },
+      "toolbar": {
+        "role": "neutral",
+        "displayName": "Toolbar slate",
+        "canonical": "#293d42",
+        "tonalRamp": [
+          "oklch(15% 0.0067 215.0)",
+          "oklch(26% 0.0148 215.0)",
+          "oklch(37% 0.0228 215.0)",
+          "oklch(49% 0.0268 215.0)",
+          "oklch(61% 0.0268 215.0)",
+          "oklch(73% 0.0228 215.0)",
+          "oklch(84% 0.0148 215.0)",
+          "oklch(95% 0.0048 215.0)"
+        ]
+      },
+      "progress-track": {
+        "role": "neutral",
+        "displayName": "Progress track",
+        "canonical": "#283e43",
+        "tonalRamp": [
+          "oklch(15% 0.0072 213.4)",
+          "oklch(26% 0.0159 213.4)",
+          "oklch(37% 0.0246 213.4)",
+          "oklch(49% 0.0289 213.4)",
+          "oklch(61% 0.0289 213.4)",
+          "oklch(73% 0.0246 213.4)",
+          "oklch(84% 0.0159 213.4)",
+          "oklch(95% 0.0052 213.4)"
+        ]
+      },
+      "success": {
+        "role": "semantic",
+        "displayName": "Completion green",
+        "canonical": "#9be4b8",
+        "tonalRamp": [
+          "oklch(15% 0.0239 157.2)",
+          "oklch(26% 0.0525 157.2)",
+          "oklch(37% 0.0811 157.2)",
+          "oklch(49% 0.0954 157.2)",
+          "oklch(61% 0.0954 157.2)",
+          "oklch(73% 0.0811 157.2)",
+          "oklch(84% 0.0525 157.2)",
+          "oklch(95% 0.0172 157.2)"
+        ]
+      },
+      "error": {
+        "role": "semantic",
+        "displayName": "Error coral",
+        "canonical": "#ffb2a0",
+        "tonalRamp": [
+          "oklch(15% 0.0236 33.7)",
+          "oklch(26% 0.0518 33.7)",
+          "oklch(37% 0.0801 33.7)",
+          "oklch(49% 0.0942 33.7)",
+          "oklch(61% 0.0942 33.7)",
+          "oklch(73% 0.0801 33.7)",
+          "oklch(84% 0.0518 33.7)",
+          "oklch(95% 0.0170 33.7)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "TubeDrop header."
+      },
+      "dialog-title": {
+        "displayName": "Dialog Title",
+        "purpose": "Modal headings."
+      },
+      "value-title": {
+        "displayName": "Value Title",
+        "purpose": "Media title and estimated download size."
+      },
+      "section-heading": {
+        "displayName": "Section Heading",
+        "purpose": "Workspace section headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Field values and reading text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Labels, buttons, mode selectors and core values."
+      },
+      "detail": {
+        "displayName": "Detail",
+        "purpose": "Supporting labels and technical metadata."
+      },
+      "badge": {
+        "displayName": "Badge",
+        "purpose": "Duration and percentage readouts."
+      },
+      "timeline-tick": {
+        "displayName": "Timeline Tick",
+        "purpose": "Timeline time scale labels."
+      }
+    },
+    "shadows": [],
+    "motion": [],
+    "breakpoints": []
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Analyze the source or initiate the chosen download.",
+      "html": "<button class=\"ds-primary\">Analyze link</button>",
+      "css": ".ds-primary{font:600 10pt \"Segoe UI Semibold\",\"Segoe UI\",sans-serif;background:#58d9c4;color:#102f2a;border:1px solid #58d9c4;border-radius:6px;padding:9px 17px;cursor:pointer}.ds-primary:hover{background:#80e6d5;border-color:#80e6d5}.ds-primary:focus-visible{outline:none;background:#80e6d5;border-color:#edf5f4}.ds-primary:active{background:#41bfae;border-color:#41bfae}.ds-primary:disabled{background:#294247;border-color:#34575b;color:#a3bfc1;cursor:default}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Browse for a folder or perform secondary actions.",
+      "html": "<button class=\"ds-secondary\">Browse…</button>",
+      "css": ".ds-secondary{font:600 10pt \"Segoe UI Semibold\",\"Segoe UI\",sans-serif;background:#142126;color:#edf5f4;border:1px solid #69878a;border-radius:6px;padding:7px 14px;cursor:pointer}.ds-secondary:hover{background:#24383d;border-color:#649096}.ds-secondary:focus-visible{background:#243b40;border-color:#9af0e0;outline:none}.ds-secondary:active{background:#2c4c50;border-color:#9af0e0}.ds-secondary:disabled{background:#203035;border-color:#2c4147;color:#829a9e;cursor:default}"
+    },
+    {
+      "name": "Toolbar Button",
+      "kind": "button",
+      "refersTo": "button-toolbar",
+      "description": "Open the connection options from the caption.",
+      "html": "<button class=\"ds-toolbar\">Sign-in options</button>",
+      "css": ".ds-toolbar{font:600 10pt \"Segoe UI Semibold\",\"Segoe UI\",sans-serif;background:#293d42;color:#edf5f4;border:1px solid #69878a;border-radius:6px;padding:6px 13px;cursor:pointer}.ds-toolbar:hover{background:#30474b;border-color:#649096}.ds-toolbar:focus-visible{background:#2c4448;border-color:#9af0e0;outline:none}.ds-toolbar:active{background:#325056;border-color:#9af0e0}.ds-toolbar:disabled{background:#243438;border-color:#33484e;color:#829a9e;cursor:default}"
+    },
+    {
+      "name": "Text Entry",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Enter a source URL, folder or timestamp in a labeled field.",
+      "html": "<label class=\"ds-entry-label\">YouTube link<input class=\"ds-entry\" value=\"https://www.youtube.com/watch?v=…\"></label>",
+      "css": ".ds-entry-label{font:600 10pt \"Segoe UI Semibold\",\"Segoe UI\",sans-serif;display:grid;gap:4px;color:#edf5f4}.ds-entry{font:10pt \"Segoe UI\",sans-serif;box-sizing:border-box;width:100%;padding:6px 10px;border:1px solid #69878a;border-radius:6px;background:#142126;color:#edf5f4;caret-color:#edf5f4}.ds-entry:hover{border-color:#69878a}.ds-entry:focus-visible,.ds-entry:active{border-color:#9af0e0;outline:none}.ds-entry::selection{background:#58d9c4;color:#102f2a}.ds-entry:disabled{background:#19282d;border-color:#304448;color:#a9c0c1}"
+    },
+    {
+      "name": "Combobox",
+      "kind": "input",
+      "refersTo": "combobox",
+      "description": "Choose the format, resolution, bitrate or connection method.",
+      "html": "<label class=\"ds-combo-label\">File format<span class=\"ds-combo-wrap\"><select class=\"ds-combo\"><option>MP4</option><option>MKV</option><option>WebM</option><option>MOV</option></select><svg class=\"ds-chevron\" width=\"12\" height=\"8\" viewBox=\"0 0 12 8\" aria-hidden=\"true\"><path d=\"M1 1l5 5 5-5\" fill=\"none\" stroke=\"#a9c0c1\" stroke-width=\"2\"/></svg></span></label>",
+      "css": ".ds-combo-label{font:600 10pt \"Segoe UI Semibold\",\"Segoe UI\",sans-serif;display:grid;gap:5px;color:#edf5f4}.ds-combo-wrap{position:relative;display:block}.ds-combo{font:10pt \"Segoe UI\",sans-serif;appearance:none;box-sizing:border-box;width:100%;padding:6px 30px 6px 10px;border:1px solid #69878a;border-radius:6px;color:#edf5f4;background:#142126}.ds-combo:hover{border-color:#69878a}.ds-combo:focus-visible,.ds-combo:active{outline:none;border-color:#9af0e0}.ds-combo:disabled{background:#19282d;border-color:#304448;color:#a9c0c1}.ds-combo option:checked{background:#58d9c4;color:#102f2a}.ds-chevron{position:absolute;right:10px;top:50%;transform:translateY(-50%);pointer-events:none}"
+    },
+    {
+      "name": "Mode Selector",
+      "kind": "custom",
+      "refersTo": "segment",
+      "description": "Make one of two equal-width mode or range choices.",
+      "html": "<div class=\"ds-mode\" role=\"group\" aria-label=\"Output mode\"><button class=\"ds-segment\" aria-pressed=\"true\">Video</button><button class=\"ds-segment\" aria-pressed=\"false\">Audio</button></div>",
+      "css": ".ds-mode{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ds-segment{font:600 10pt \"Segoe UI Semibold\",\"Segoe UI\",sans-serif;border:1px solid #69878a;border-radius:6px;background:#142126;color:#a9c0c1;padding:5px 10px;cursor:pointer}.ds-segment:hover,.ds-segment:active{background:#253a3f}.ds-segment[aria-pressed=\"true\"]{background:#244e4a;border-color:#55bfb1;color:#d2fff6}.ds-segment:focus-visible{outline:none;border-color:#9af0e0}.ds-segment:disabled{background:#19282d;border-color:#304448;color:#829a9e;cursor:default}.ds-segment[aria-pressed=\"true\"]:disabled{background:#253b3e;border-color:#40585c;color:#829a9e}"
+    },
+    {
+      "name": "Media Preview",
+      "kind": "custom",
+      "refersTo": "media-preview",
+      "description": "Frame the source media, or show its empty state.",
+      "html": "<div class=\"ds-preview\"><svg width=\"54\" height=\"38\" viewBox=\"0 0 54 38\" aria-hidden=\"true\"><rect x=\"1\" y=\"1\" width=\"52\" height=\"36\" fill=\"none\" stroke=\"#789498\" stroke-width=\"2\"/><path d=\"M22 11v16l14-8z\" fill=\"#a9c0c1\"/></svg></div>",
+      "css": ".ds-preview{width:100%;height:160px;background:#111c20;display:grid;place-items:center}"
+    },
+    {
+      "name": "Clip Timeline",
+      "kind": "custom",
+      "refersTo": "timeline",
+      "description": "Display the selected interval on the source duration ruler.",
+      "html": "<div class=\"ds-timeline\"><div class=\"ds-track\"><i class=\"ds-selection\"><span class=\"ds-handle ds-handle-start\"></span><span class=\"ds-handle ds-handle-end\"></span></i><span class=\"ds-tick ds-tick-one\"></span><span class=\"ds-tick ds-tick-two\"></span><span class=\"ds-tick ds-tick-three\"></span></div><div class=\"ds-time-labels\"><span>0:00</span><span>5:17.5</span><span>10:35</span></div></div>",
+      "css": ".ds-timeline{height:44px;padding:8px 10px 0;box-sizing:border-box;font:8pt \"Segoe UI\",sans-serif;color:#a9c0c1}.ds-track{position:relative;height:15px;border:1px solid #33484e;background:#142126;box-sizing:border-box}.ds-selection{position:absolute;left:12%;width:12%;top:-1px;bottom:-1px;box-sizing:border-box;background:#244e4a;border:1px solid #58d9c4}.ds-handle{position:absolute;width:6px;height:21px;top:-4px;background:#58d9c4}.ds-handle-start{left:-3px}.ds-handle-end{right:-3px}.ds-tick{position:absolute;top:14px;height:5px;border-left:1px solid #33484e}.ds-tick-one{left:25%}.ds-tick-two{left:50%}.ds-tick-three{left:75%}.ds-time-labels{display:flex;justify-content:space-between;margin-top:5px}"
+    },
+    {
+      "name": "Progress Status",
+      "kind": "custom",
+      "refersTo": "progress",
+      "description": "Communicate a real download percentage or working state.",
+      "html": "<div class=\"ds-status\"><strong class=\"ds-status-title\">Downloading video</strong><span class=\"ds-status-detail\">Receiving source media.</span><div class=\"ds-status-row\"><div class=\"ds-progress\" role=\"progressbar\" aria-valuenow=\"64\" aria-valuemin=\"0\" aria-valuemax=\"100\"><span class=\"ds-progress-fill\"></span></div><span class=\"ds-pct\">64%</span></div></div>",
+      "css": ".ds-status{background:#19262b;border:1px solid #33484e;padding:7px 14px;display:grid;gap:4px}.ds-status-title{font:600 10pt \"Segoe UI Semibold\",\"Segoe UI\",sans-serif;color:#edf5f4}.ds-status-detail{font:9pt \"Segoe UI\",sans-serif;color:#a9c0c1}.ds-status-row{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}.ds-progress{height:6px;background:#283e43}.ds-progress-fill{height:100%;width:64%;display:block;background:#58d9c4}.ds-pct{font:600 9pt \"Segoe UI Semibold\",\"Segoe UI\",sans-serif;color:#a9c0c1}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Studio Slate",
+    "overview": "TubeDrop has the character of a compact media workstation. Deep graphite surfaces, tinted slate text and matte edges organize the source, time range, output settings and status into a coherent working area. The source thumbnail supplies the visual richness, and aqua identifies actions and meaningful selections.\n\nThe workspace accommodates detailed controls and technical readouts in a single window. Familiar Segoe UI type, clear control states and native Windows window chrome make it practical for people sharing the portable app.",
+    "keyCharacteristics": [
+      "Graphite panels and restrained aqua selection.",
+      "A compact two-column workspace with persistent download and status controls.",
+      "Straight-edged structural surfaces and softly rounded interactive controls.",
+      "Legible source, format, clip and progress details."
+    ],
+    "rules": [],
+    "dos": [
+      "Do reserve Studio aqua for meaningful selection, progress, source resolution and primary actions.",
+      "Do use visible control borders (`#69878a`) and pale aqua keyboard focus (`#9af0e0`).",
+      "Do preserve the 6px control radius and one-pixel matte panel borders.",
+      "Do retain aspect-preserving thumbnails and a readable, resizable timeline.",
+      "Do keep the estimate, download action and status available as the settings form scrolls."
+    ],
+    "donts": [
+      "Don't apply bright accent fills to decorative regions or inactive controls.",
+      "Don't introduce shadows, gradients or translucent panels into the working surfaces.",
+      "Don't rely on color alone for selection, disabled state, progress or an error. Preserve the accompanying labels, outlines or status messages."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "819808bf0c1c04817bed5b6cea6daafc76ec539665b663760ee49128639efe9e"
+  }
+}
