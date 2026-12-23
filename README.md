@@ -2,6 +2,7 @@
 
 TubeDrop is a portable Windows app that saves a YouTube video or its audio to a folder you choose. The Midnight interface previews the video, shows available resolutions, and reports the download and conversion progress.
 
+- **Download range** lets you save the full video or choose a start and end time after analyzing the link. Enter seconds, `MM:SS`, or `HH:MM:SS` (for example, `1:15` to `2:30`). You can save the selected range in any of the video or audio formats, and the saved filename includes the clip times.
 - **Video formats** include MP4, MKV, WebM, and MOV.
 - **Audio formats** include MP3, M4A, WAV, FLAC, and Opus. MP3 supports 128, 192, 256, and 320 kbps.
 - **Local files** are saved without overwriting files of the same name. The app remembers your last folder in a Windows settings file.

@@ -1,6 +1,7 @@
 """Inspect a YouTube link and save the selected media on Windows."""
 
 import json
+import math
 import os
 import re
 import subprocess
@@ -212,6 +213,51 @@ def estimate_download(streams):
     return sum(sizes) if all(sizes) else None
 
 
+def known_duration(info):
+    duration = info.get("duration")
+    return duration if isinstance(duration, (int, float)) and math.isfinite(duration) and duration > 0 else None
+
+
+def parse_timestamp(value):
+    parts = value.strip().split(":")
+    if (not 1 <= len(parts) <= 3
+            or not re.fullmatch(r"[0-9]+(?:\.[0-9]{1,3})?", parts[-1])
+            or any(not re.fullmatch(r"[0-9]+", part) for part in parts[:-1])):
+        raise DownloadError("Enter seconds, MM:SS or HH:MM:SS (e.g. 1:30).")
+    try:
+        seconds = float(parts[-1])
+        if len(parts) > 1 and seconds >= 60:
+            raise ValueError
+        if len(parts) == 3 and int(parts[1]) >= 60:
+            raise ValueError
+        total = seconds + sum(int(part) * 60 ** index for index, part in enumerate(reversed(parts[:-1]), 1))
+        if not math.isfinite(total):
+            raise ValueError
+        return total
+    except (ValueError, OverflowError):
+        raise DownloadError("Enter a valid timestamp (e.g. 1:30 or 1:02:30).") from None
+
+
+def format_timestamp(seconds):
+    milliseconds = math.floor(seconds * 1000 + 0.000001)
+    whole, fraction = divmod(milliseconds, 1000)
+    hours, remainder = divmod(whole, 3600)
+    minutes, seconds = divmod(remainder, 60)
+    text = f"{hours}:{minutes:02}:{seconds:02}" if hours else f"{minutes}:{seconds:02}"
+    return text + (f".{fraction:03}".rstrip("0") if fraction else "")
+
+
+def validate_time_range(time_range, duration):
+    start, end = time_range
+    if duration is None:
+        raise DownloadError("The video duration is unavailable for a time range.")
+    if not all(math.isfinite(value) for value in (start, end)) or start < 0 or end <= start:
+        raise DownloadError("The end time must be after the start time.")
+    if end > duration:
+        raise DownloadError(f"The end time must be within {format_timestamp(duration)}.")
+    return start, end
+
+
 def filename_stem(title, identifier):
     title = re.sub(r'[<>:"/\\|?*\x00-\x1f]', "_", title)
     title = title.strip(" .")[:85].rstrip(" .") or "YouTube video"
@@ -260,13 +306,37 @@ def conversion_options(streams, container, is_video, rate):
     return options
 
 
-def download(operation, url, info, folder, container, size, rate, progress):
+def probe_streams(operation, media_file):
+    # The section downloader may re-encode streams, so use their actual
+    # codecs when deciding whether the final format can copy them.
+    lines = []
+    operation.run([
+        TOOLS / "ffprobe.exe", "-v", "error", "-show_entries", "stream=codec_type,codec_name",
+        "-of", "json", media_file,
+    ], lines.append)
+    return [
+        {"vcodec": stream["codec_name"]} if stream["codec_type"] == "video" else {"acodec": stream["codec_name"]}
+        for stream in json.loads("\n".join(lines))["streams"]
+        if stream.get("codec_type") in {"video", "audio"} and stream.get("codec_name")
+    ]
+
+
+def download(operation, url, info, folder, container, size, rate, progress, time_range=None):
     if not folder.is_dir():
         raise DownloadError("Choose an existing destination folder.")
     if container not in {item.lower() for item in (*VIDEO_FORMATS, *AUDIO_FORMATS)}:
         raise DownloadError("Choose an output format.")
     streams = select_streams(info, container, size)
     format_ids = "+".join(item["format_id"] for item in streams)
+    duration = known_duration(info)
+    section_options = []
+    if time_range is not None:
+        start, end = validate_time_range(time_range, duration)
+        duration = end - start
+        section_options = [
+            "--download-sections", f"*{start:.3f}-{end:.3f}", "--force-keyframes-at-cuts",
+            "--downloader-args", "ffmpeg_o:-loglevel error -nostats -progress pipe:1",
+        ]
 
     with TemporaryDirectory(prefix="TubeDrop-", dir=folder) as temporary:
         workspace = Path(temporary)
@@ -284,13 +354,21 @@ def download(operation, url, info, folder, container, size, rate, progress):
                     progress("Downloading", detail, float(value[:-1]))
             elif line.startswith("[Merger]"):
                 progress("Combining video and audio", "FFmpeg is joining the streams.", None)
+            elif time_range is not None and line.startswith("out_time_us="):
+                value = line.partition("=")[2]
+                if value.lstrip("-").isdigit():
+                    percent = max(0, min(99.5, int(value) / (duration * 10000)))
+                    progress("Downloading clip", f"{percent:.0f}% of selected range", percent)
 
+        if time_range is not None:
+            progress("Downloading clip", f"{format_timestamp(start)} – {format_timestamp(end)}", None)
         operation.run([
             *yt_dlp_options(), "--newline", "--progress", "--progress-delta", "0.25",
             "--progress-template",
             "download:TUBEDROP-DOWNLOAD:%(progress._percent_str)s|%(progress._speed_str)s|%(progress._eta_str)s",
             "--print", "after_move:TUBEDROP-FILE:%(filepath)j", "--no-simulate",
             "--no-mtime", "--merge-output-format", "mkv", "--format", format_ids,
+            *section_options,
             "--output", workspace / "source.%(ext)s", "--", url,
         ], download_line)
         if media_file is None or media_file.parent != workspace or not media_file.is_file():
@@ -298,7 +376,8 @@ def download(operation, url, info, folder, container, size, rate, progress):
 
         progress("Preparing " + container.upper(), "FFmpeg is preparing your selected format.", None)
         result = workspace / f"output.{container}"
-        duration = info.get("duration") or 0
+        if time_range is not None:
+            streams = probe_streams(operation, media_file)
 
         def conversion_line(line):
             if line.startswith("out_time_us=") and duration:
@@ -316,4 +395,8 @@ def download(operation, url, info, folder, container, size, rate, progress):
         if not result.is_file() or result.stat().st_size == 0:
             raise DownloadError("FFmpeg did not produce a media file.")
         stem = filename_stem(info.get("title") or "YouTube video", info["id"])
+        if time_range is not None:
+            start_text = format_timestamp(start).replace(":", "-")
+            end_text = format_timestamp(end).replace(":", "-")
+            stem += f" [clip {start_text} to {end_text}]"
         return save_without_overwriting(result, folder, stem)

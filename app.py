@@ -75,6 +75,9 @@ class TubeDrop:
         self.url = tk.StringVar()
         self.folder = tk.StringVar(value=initial_folder())
         self.mode = tk.StringVar(value="Video")
+        self.range_mode = tk.StringVar(value="Full video")
+        self.start_time = tk.StringVar(value="0:00")
+        self.end_time = tk.StringVar()
         self.output = tk.StringVar(value="MP4")
         self.quality = tk.StringVar()
         self.quality_label = tk.StringVar(value="Resolution")
@@ -83,15 +86,18 @@ class TubeDrop:
         self.url.trace_add("write", self.link_changed)
         self.root.title("TubeDrop")
         width = min(1100, self.root.winfo_screenwidth() - 48)
-        height = min(646, self.root.winfo_screenheight() - 95)
+        height = min(730, self.root.winfo_screenheight() - 95)
         self.root.geometry(f"{width}x{height}")
-        self.root.minsize(min(740, width), min(550, height))
+        self.root.minsize(min(740, width), min(630, height))
         self.root.configure(background=BACKGROUND)
         icon = engine.RESOURCES / "assets" / "tubedrop.ico"
         if icon.is_file():
             self.root.iconbitmap(default=str(icon))
         configure_theme(self.root)
         self.build()
+        self.start_time.trace_add("write", self.range_changed)
+        self.end_time.trace_add("write", self.range_changed)
+        self.refresh_controls()
         self.root.bind("<Map>", self.on_window_mapped, add="+")
         self.root.protocol("WM_DELETE_WINDOW", self.close)
         self.root.after(65, self.check_events)
@@ -108,7 +114,7 @@ class TubeDrop:
         main = tk.Frame(self.root, bg=BACKGROUND)
         main.pack(fill="both", expand=True, padx=30, pady=(22, 18))
         self.label(main, "Download a video", font=("Segoe UI Semibold", 29)).pack(anchor="w")
-        self.label(main, "Save the video or audio to a folder on your PC.", color=MUTED).pack(
+        self.label(main, "Save a full video or a clip to a folder on your PC.", color=MUTED).pack(
             anchor="w", pady=(1, 15))
 
         source = tk.Frame(main, bg=BACKGROUND)
@@ -157,6 +163,34 @@ class TubeDrop:
         self.source_label.grid_remove()
         self.source_resolution.grid_remove()
         caption.bind("<Configure>", self.resize_preview_caption)
+
+        ranges = tk.Frame(preview, bg=PANEL)
+        ranges.grid(row=2, column=0, sticky="ew", padx=13, pady=(0, 12))
+        ranges.columnconfigure((0, 1), weight=1, uniform="range")
+        self.label(ranges, "Download range", background=PANEL, font=LABEL_FONT).grid(
+            row=0, column=0, columnspan=2, sticky="w", pady=(0, 5))
+        self.range_buttons = []
+        for column, value in enumerate(("Full video", "Time range")):
+            button = ttk.Radiobutton(ranges, text=value, variable=self.range_mode, value=value,
+                                     style="Mode.TRadiobutton", command=self.range_changed)
+            button.grid(row=1, column=column, sticky="ew", padx=(0, 4) if column == 0 else (4, 0))
+            self.range_buttons.append(button)
+
+        self.time_fields = tk.Frame(ranges, bg=PANEL)
+        self.time_fields.grid(row=2, column=0, columnspan=2, sticky="ew", pady=(8, 0))
+        self.time_fields.columnconfigure((0, 1), weight=1, uniform="time")
+        self.label(self.time_fields, "Start time", background=PANEL, font=LABEL_FONT).grid(
+            row=0, column=0, sticky="w", pady=(0, 4))
+        self.label(self.time_fields, "End time", background=PANEL, font=LABEL_FONT).grid(
+            row=0, column=1, sticky="w", padx=(4, 0), pady=(0, 4))
+        self.start_entry = ttk.Entry(self.time_fields, textvariable=self.start_time, width=12)
+        self.start_entry.grid(row=1, column=0, sticky="ew", padx=(0, 4))
+        self.end_entry = ttk.Entry(self.time_fields, textvariable=self.end_time, width=12)
+        self.end_entry.grid(row=1, column=1, sticky="ew", padx=(4, 0))
+        self.range_detail = self.label(ranges, background=PANEL, color=MUTED, font=("Segoe UI", 9),
+                                       wraplength=240)
+        self.range_detail.grid(row=3, column=0, columnspan=2, sticky="ew", pady=(5, 0))
+        ranges.bind("<Configure>", lambda event: self.range_detail.configure(wraplength=event.width))
 
     def build_options(self, parent):
         form = tk.Frame(parent, bg=BACKGROUND)
@@ -276,6 +310,9 @@ class TubeDrop:
 
     def clear_preview(self):
         self.info = self.analyzed_url = None
+        self.range_mode.set("Full video")
+        self.start_time.set("0:00")
+        self.end_time.set("")
         self.thumbnail_source = None
         self.preview_duration = ""
         self.preview_title.configure(text="Video preview")
@@ -291,6 +328,7 @@ class TubeDrop:
         self.format_combo.configure(values=engine.AUDIO_FORMATS if audio else engine.VIDEO_FORMATS)
         self.output.set("MP3" if audio else "MP4")
         self.refresh_quality()
+        self.refresh_controls()
 
     def format_changed(self, _event):
         self.refresh_quality()
@@ -316,17 +354,58 @@ class TubeDrop:
     def selected_resolution(self):
         return int(self.quality.get()[:-1]) if self.mode.get() == "Video" else None
 
+    def selected_time_range(self):
+        if self.range_mode.get() == "Full video":
+            return None
+        start = engine.parse_timestamp(self.start_time.get())
+        end = engine.parse_timestamp(self.end_time.get())
+        return engine.validate_time_range((start, end), engine.known_duration(self.info or {}))
+
+    def range_changed(self, *_):
+        self.refresh_controls()
+        self.update_estimate()
+
+    def refresh_range(self):
+        busy = self.operation is not None
+        duration = engine.known_duration(self.info or {})
+        self.range_buttons[0].state(["disabled"] if busy or self.info is None else ["!disabled"])
+        self.range_buttons[1].state(["disabled"] if busy or duration is None else ["!disabled"])
+        if self.range_mode.get() == "Full video":
+            self.time_fields.grid_remove()
+            self.range_detail.configure(text="Duration unavailable for clipping.", fg=MUTED)
+            if self.info is not None and duration is None:
+                self.range_detail.grid()
+            else:
+                self.range_detail.grid_remove()
+            return True
+        self.time_fields.grid()
+        self.range_detail.grid()
+        for entry in (self.start_entry, self.end_entry):
+            entry.state(["disabled"] if busy else ["!disabled"])
+        try:
+            start, end = self.selected_time_range()
+        except engine.DownloadError as error:
+            self.range_detail.configure(text=str(error), fg=RED)
+            return False
+        self.range_detail.configure(text=f"Clip length  {engine.format_timestamp(end - start)}", fg=MUTED)
+        return True
+
     def update_estimate(self):
-        self.download_label.set(f"Download {self.output.get()}   ↓")
+        label = "Download clip" if self.range_mode.get() == "Time range" else "Download"
+        self.download_label.set(f"{label} {self.output.get()}   ↓")
         self.size_label.set("—")
         if self.info is None or (self.mode.get() == "Video" and not self.quality.get()):
             return
         try:
             streams = engine.select_streams(self.info, self.output.get().lower(), self.selected_resolution())
+            time_range = self.selected_time_range()
         except engine.DownloadError:
             return
         size = engine.estimate_download(streams)
         if size:
+            if time_range is not None:
+                start, end = time_range
+                size *= (end - start) / engine.known_duration(self.info)
             self.size_label.set(f"{size / (1024 ** 2):,.1f} MB")
 
     def browse(self):
@@ -361,7 +440,8 @@ class TubeDrop:
         self.format_combo.configure(state="disabled" if busy else "readonly")
         self.quality_combo.configure(state="readonly" if not busy and self.quality_combo["values"] else "disabled")
         ready = self.info is not None and (self.mode.get() == "Audio" or bool(self.quality.get()))
-        self.download_button.state(["disabled"] if busy or not ready else ["!disabled"])
+        valid_range = self.refresh_range()
+        self.download_button.state(["disabled"] if busy or not ready or not valid_range else ["!disabled"])
         if busy:
             self.cancel_button.state(["!disabled"])
             self.cancel_button.grid(row=1, column=3, rowspan=2, sticky="e")
@@ -406,6 +486,11 @@ class TubeDrop:
     def start_download(self):
         if self.operation or self.info is None:
             return
+        try:
+            time_range = self.selected_time_range()
+        except engine.DownloadError as error:
+            self.status("Check the time range", str(error), 0, RED)
+            return
         raw_folder = self.folder.get().strip().strip('"')
         folder = Path(raw_folder).expanduser()
         if not raw_folder or not folder.is_absolute():
@@ -419,7 +504,7 @@ class TubeDrop:
 
         def work(operation):
             result = engine.download(operation, url, info, folder, container, size, rate,
-                                     lambda *update: self.events.put(("progress", update)))
+                                     lambda *update: self.events.put(("progress", update)), time_range=time_range)
             remember_folder(folder)
             return result
 
@@ -467,6 +552,8 @@ class TubeDrop:
                 if len(channel) > 50:
                     channel = channel[:47] + "…"
                 self.preview_duration = duration_text(self.info.get("duration"))
+                duration = engine.known_duration(self.info)
+                self.end_time.set(engine.format_timestamp(duration) if duration is not None else "")
                 self.preview_detail.configure(text=channel)
                 highest = max(engine.resolutions(self.info), default=0)
                 if highest:
@@ -478,7 +565,7 @@ class TubeDrop:
                 self.refresh_quality()
                 threading.Thread(target=self.load_thumbnail, args=(self.analyzed_url, self.info.get("thumbnail")),
                                  daemon=True).start()
-                self.status("Ready to download", "Choose a format and confirm the destination folder.", 0)
+                self.status("Ready to download", "Choose a format, download range and destination folder.", 0)
             elif action == "download":
                 self.saved_file = result
                 self.status("Download complete", result.name, 100, SUCCESS)
