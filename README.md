@@ -1,6 +1,6 @@
-# TubeDrop
+# <img src="assets/brand/tubedrop-logo.png" alt="TubeDrop logo" width="42" height="42" valign="middle"> TubeDrop
 
-**Save the entire video, or just the moments you want.**
+[![TubeDrop – Save the whole video or just the clip, with an example custom time range](assets/brand/tubedrop-banner.png)](https://github.com/rishmesheriff/tubedrop/releases/latest)
 
 TubeDrop is a portable Windows app for downloading YouTube videos and audio. Paste a link, preview the video, choose a format and time range, and save the result to your PC.
 
