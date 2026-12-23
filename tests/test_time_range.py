@@ -37,6 +37,7 @@ class TimeRangeTests(unittest.TestCase):
             full_file = engine.download(full, "https://example.com/video", info, folder,
                                         "mp4", 720, 192, lambda *_: None)
             self.assertNotIn("--download-sections", full.commands[0])
+            self.assertNotIn("--cookies-from-browser", full.commands[0])
             self.assertEqual(full_file.name, "Sample [abcdefghijk].mp4")
             self.assertEqual(len(full.commands), 2)
 
@@ -44,9 +45,10 @@ class TimeRangeTests(unittest.TestCase):
             updates = []
             clip_file = engine.download(clip, "https://example.com/video", info, folder,
                                         "mp4", 720, 192, lambda *update: updates.append(update),
-                                        time_range=(10, 20))
+                                        time_range=(10, 20), session=engine.YouTubeSession(browser="firefox"))
             self.assertIn("*10.000-20.000", clip.commands[0])
             self.assertIn("--force-keyframes-at-cuts", clip.commands[0])
+            self.assertEqual(clip.commands[0][clip.commands[0].index("--cookies-from-browser") + 1], "firefox")
             self.assertEqual(Path(clip.commands[1][0]).name, "ffprobe.exe")
             # The clip contains VP9, so MP4 conversion must encode to H.264.
             self.assertIn("libx264", clip.commands[2])

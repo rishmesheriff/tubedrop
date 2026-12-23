@@ -1,13 +1,23 @@
 # TubeDrop
 
-TubeDrop is a portable Windows app that saves a YouTube video or its audio to a folder you choose. The Midnight interface previews the video, shows available resolutions, and reports the download and conversion progress.
+TubeDrop is a portable Windows app that saves a YouTube video or its audio to a folder you choose. The Studio Slate interface previews the video, shows source streams and output settings, and reports the download and conversion progress.
 
-- **Download range** lets you save the full video or choose a start and end time after analyzing the link. Enter seconds, `MM:SS`, or `HH:MM:SS` (for example, `1:15` to `2:30`). You can save the selected range in any of the video or audio formats, and the saved filename includes the clip times.
+- **Download range** lets you save the full video or choose a start and end time after analyzing the link. Enter seconds, `MM:SS`, or `HH:MM:SS` (for example, `1:15` to `2:30`), or drag the handles on the time-range ruler. You can save the selected range in any of the video or audio formats, and the saved filename includes the clip times.
 - **Video formats** include MP4, MKV, WebM, and MOV.
 - **Audio formats** include MP3, M4A, WAV, FLAC, and Opus. MP3 supports 128, 192, 256, and 320 kbps.
 - **Local files** are saved without overwriting files of the same name. The app remembers your last folder in a Windows settings file.
 
 Use TubeDrop with content you have permission to download.
+
+## If YouTube asks you to sign in
+
+YouTube sometimes requires a signed-in session before it provides video details. TubeDrop starts with public access.
+
+1. Open the video on YouTube in your preferred browser and sign in, if required.
+2. In TubeDrop, open **Sign-in options** and choose the browser containing that session. Select **Use connection** to retry analysis.
+3. If Chrome, Edge, Brave, or another Chromium browser locks its cookie database, close it completely before retrying. Windows may also restrict access to its encrypted cookies. In that case, use a signed-in Firefox session or choose an exported YouTube `cookies.txt` file.
+
+The selected session is used for both analysis and downloads. It remains selected until you exit TubeDrop or change the connection method. A cookies file is used from a temporary local copy, so the original stays intact. YouTube can still reject an expired or restricted account session. See the [yt-dlp cookie instructions](https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp) and [YouTube cookie guide](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies).
 
 ## Build on Windows
 
@@ -45,4 +55,4 @@ Double-click `dist/TubeDrop.exe` to run the resulting unsigned executable.
 
 ## Design files
 
-The desktop app implements Midnight in `midnight.py`. The interactive design comparisons are in [ui-directions](ui-directions/index.html), and the earlier workflow prototype is in [ui-preview](ui-preview/index.html). Those prototypes simulate downloads.
+Studio Slate uses the desktop layout in `app.py` and theme in `midnight.py`. The earlier design comparisons in [ui-directions](ui-directions/index.html) and workflow prototype in [ui-preview](ui-preview/index.html) simulate downloads. Current design tokens are recorded in [DESIGN.md](DESIGN.md).
