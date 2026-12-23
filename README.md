@@ -1,15 +1,39 @@
 # TubeDrop
 
-TubeDrop is a portable Windows app that saves a YouTube video or its audio to a folder you choose. The Studio Slate interface previews the video, shows source streams and output settings, and reports the download and conversion progress.
+**Save the entire video, or just the moments you want.**
 
-- **Download range** lets you save the full video or choose a start and end time after analyzing the link. Enter seconds, `MM:SS`, or `HH:MM:SS` (for example, `1:15` to `2:30`), or drag the handles on the time-range ruler. You can save the selected range in any of the video or audio formats, and the saved filename includes the clip times.
+TubeDrop is a portable Windows app for downloading YouTube videos and audio. Paste a link, preview the video, choose a format and time range, and save the result to your PC.
+
+[**Download TubeDrop v1.0.0 for Windows (64-bit)**](https://github.com/rishmesheriff/tubedrop/releases/download/v1.0.0/TubeDrop.exe) · [Release notes and source](https://github.com/rishmesheriff/tubedrop/releases/tag/v1.0.0)
+
+![TubeDrop v1.0.0 showing the video preview, clip start and end times, format and download controls](docs/screenshots/tubedrop-v1.png)
+
+*The v1.0.0 Midnight interface with a sample video and selected time range.*
+
+## Features
+
+- **Full video or a custom clip.** Choose the start and end time in seconds, `MM:SS`, or `HH:MM:SS`. Clip filenames include the selected timestamps.
 - **Video formats** include MP4, MKV, WebM, and MOV.
 - **Audio formats** include MP3, M4A, WAV, FLAC, and Opus. MP3 supports 128, 192, 256, and 320 kbps.
-- **Local files** are saved without overwriting files of the same name. The app remembers your last folder in a Windows settings file.
+- **Download settings at a glance.** Preview the source video, choose an available resolution, see the estimated download size, and follow progress.
+- **Save where you want.** The app keeps existing files with the same name and remembers your last folder.
+
+## Quick start
+
+1. Download `TubeDrop.exe` from [Releases](https://github.com/rishmesheriff/tubedrop/releases/tag/v1.0.0) and run it.
+2. Paste a link to a YouTube video or Short and select **Analyze**.
+3. Choose **Video** or **Audio**, the format and quality, and **Full video** or **Time range**.
+4. Select a destination folder and start the download.
+
+The v1.0.0 executable bundles its media tools and uses public YouTube access. YouTube can require sign-in for some requests. The development version on `main` includes optional sign-in recovery.
 
 Use TubeDrop with content you have permission to download.
 
-## If YouTube asks you to sign in
+## Development version
+
+The default branch contains the newer Studio Slate interface, a draggable time-range ruler, detailed source-stream information, and optional browser-session recovery. To build the exact released version, use [the v1.0.0 source tag](https://github.com/rishmesheriff/tubedrop/tree/v1.0.0).
+
+### If YouTube asks you to sign in (development build)
 
 YouTube sometimes requires a signed-in session before it provides video details. TubeDrop starts with public access.
 
